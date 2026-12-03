@@ -68,14 +68,36 @@ export default function BlogSlugPage({ post }: BlogSlugPageProps) {
                 ))}
               </div>
 
-              <div className="mt-12 p-6 bg-white border border-[#E8E4DC] rounded-2xl">
-                <p className="text-[10px] font-medium tracking-[0.2em] text-[#9C9C94] uppercase mb-3">
-                  İlham Kaynağı
-                </p>
-                <p className="text-[#231F20] text-base font-medium">
-                  {post.inspiredBy}
-                </p>
-              </div>
+              {post.gallery && post.gallery.length > 0 && (
+                <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {post.gallery.map((src, i) => (
+                    <div
+                      key={src}
+                      className="relative aspect-[9/16] rounded-2xl overflow-hidden border border-[#E8E4DC]"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${post.title} - fotoğraf ${i + 1}`}
+                        fill
+                        sizes="(min-width: 640px) 33vw, 100vw"
+                        className="object-cover"
+                        unoptimized
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {post.inspiredBy && (
+                <div className="mt-12 p-6 bg-white border border-[#E8E4DC] rounded-2xl">
+                  <p className="text-[10px] font-medium tracking-[0.2em] text-[#9C9C94] uppercase mb-3">
+                    İlham Kaynağı
+                  </p>
+                  <p className="text-[#231F20] text-base font-medium">
+                    {post.inspiredBy}
+                  </p>
+                </div>
+              )}
 
               <div className="mt-12 pt-8 border-t border-[#E8E4DC] flex items-center gap-3">
                 <span className="text-[11px] font-medium tracking-[0.15em] text-[#9C9C94] uppercase">

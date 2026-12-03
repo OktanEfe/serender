@@ -5,17 +5,38 @@ export type BlogPost = {
   category: string;
   author: string;
   authorRole: string;
-  inspiredBy: string;
+  inspiredBy?: string;
   date: string;
   readTime: string;
   excerpt: string;
   content: string;
   image: string;
-  imageSource: string;
-  personSource: string;
+  imageSource?: string;
+  personSource?: string;
+  gallery?: string[];
 };
 
 export const posts: BlogPost[] = [
+  {
+    id: 9,
+    slug: "aronya-festivali-kompost-atolyesi",
+    title: "Aronya Festivali’nde Ekolojik Yaşam ve Kompost Atölyemize Yoğun İlgi",
+    category: "Etkinlik",
+    author: "Serender Ekolojik Yaşam Derneği",
+    authorRole: "Etkinlik",
+    date: "2026-12-03",
+    readTime: "2 dk",
+    excerpt:
+      "Yalova Aronya Festivali’ndeki standımızda solucan kompostu ve bokashi atölyesiyle mutfak atıklarının toprağa nasıl döndüğünü ailelerle birlikte deneyimledik.",
+    content:
+      "Serender Ekolojik Yaşam Derneği olarak Yalova Aronya Festivali’nde standımızı açarak ekolojik yaşam, doğayla uyumlu üretim ve sürdürülebilirlik anlayışımızı festival ziyaretçileriyle buluşturduk.\n\nFestival kapsamında gerçekleştirdiğimiz solucan kompostu ve bokashi kompostu atölyemiz, katılımcılardan yoğun ilgi gördü. Evlerimizde oluşan organik atıkların yeniden toprağa kazandırılabileceğini, mutfak atıklarının değerli bir kaynağa dönüşebileceğini birlikte deneyimledik.\n\nAtölyemizde solucan kompostunun nasıl oluşturulduğunu, bokashi yönteminin temel aşamalarını ve organik atıkların doğru yöntemlerle değerlendirilmesinin toprağa ve doğaya katkılarını uygulamalı olarak paylaştık. Özellikle çocukların ve ailelerin atölyeye gösterdiği ilgi, doğa ile kurulan bağın küçük yaşlarda başlamasının önemini bir kez daha gösterdi.\n\nBizler Serender Ekolojik Yaşam Derneği olarak; toprağı koruyan, atığı kaynağında azaltan, doğal döngüleri destekleyen ve bilgiyi paylaşarak çoğaltan bir yaşam kültürünü yaygınlaştırmayı amaçlıyoruz.\n\nAronya Festivali’nde standımızı ziyaret eden, atölyemize katılan ve deneyimlerini bizimle paylaşan herkese teşekkür ediyoruz.\n\nDaha sağlıklı bir toprak, daha temiz bir çevre ve sürdürülebilir bir gelecek için birlikte üretmeye, öğrenmeye ve paylaşmaya devam edeceğiz.",
+    image: "/blog/aronya-festivali/3.webp",
+    gallery: [
+      "/blog/aronya-festivali/2.webp",
+      "/blog/aronya-festivali/1.webp",
+      "/blog/aronya-festivali/4.webp",
+    ],
+  },
   {
     id: 1,
     slug: "kompost-cesitleri",
